@@ -1,5 +1,5 @@
 ---
-title: WedemyServer v1.2.0
+title: Wedemy Server v1.2.0
 language_tabs:
   - http: HTTP
   - javascript: JavaScript
@@ -13,7 +13,7 @@ headingLevel: 2
 
 <!-- Generator: Widdershins v4.0.1 -->
 
-<h1 id="wedemyserver">WedemyServer v1.2.0</h1>
+<h1 id="wedemy-server">Wedemy Server v1.2.0</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -23,12 +23,13 @@ Base URLs:
 
 # Authentication
 
+* API Key (sessionKey)
+    - Parameter Name: **X-AUTH-TOKEN**, in: header. 
+
 * API Key (cookieAuth)
     - Parameter Name: **WD_SESSION**, in: cookie. 
-* API Key (sessionKey)
-    - Parameter Name: **X-AUTH-SESSION**, in: header. 
 
-<h1 id="wedemyserver-review-controller">review-controller</h1>
+<h1 id="wedemy-server-review-controller">review-controller</h1>
 
 ## editCourseReview
 
@@ -52,7 +53,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/reviews/id/{id}',
@@ -107,7 +109,7 @@ fetch('http://localhost:9000/reviews/id/{id}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## addCourseReview
@@ -132,7 +134,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/reviews/',
@@ -186,7 +189,7 @@ fetch('http://localhost:9000/reviews/',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getMyReviewOnCourse
@@ -205,7 +208,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/reviews/mine/c/{courseId}',
@@ -269,7 +273,7 @@ fetch('http://localhost:9000/reviews/mine/c/{courseId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getCourseReviews
@@ -347,8 +351,8 @@ fetch('http://localhost:9000/reviews/course/{courseId}',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -366,7 +370,7 @@ fetch('http://localhost:9000/reviews/course/{courseId}',
 This operation does not require authentication
 </aside>
 
-<h1 id="wedemyserver-profile-controller">profile-controller</h1>
+<h1 id="wedemy-server-profile-controller">profile-controller</h1>
 
 ## getUserById
 
@@ -384,7 +388,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/profile/mine',
@@ -424,7 +429,7 @@ fetch('http://localhost:9000/profile/mine',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## editMyProfile
@@ -450,7 +455,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/profile/mine',
@@ -507,7 +513,7 @@ fetch('http://localhost:9000/profile/mine',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getUserSummary
@@ -526,7 +532,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/profile/summary',
@@ -586,10 +593,10 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-wishlist-controller">wishlist-controller</h1>
+<h1 id="wedemy-server-wishlist-controller">wishlist-controller</h1>
 
 ## addNewWishlist
 
@@ -607,7 +614,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/wishlist/course/{courseId}',
@@ -651,7 +659,7 @@ fetch('http://localhost:9000/wishlist/course/{courseId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## removeWishlistByCourseId
@@ -670,7 +678,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/wishlist/course/{courseId}',
@@ -714,7 +723,7 @@ fetch('http://localhost:9000/wishlist/course/{courseId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## checkUserLikedCourse
@@ -733,7 +742,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/wishlist/status/c/{courseId}',
@@ -785,7 +795,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getMyWishlistPaged
@@ -804,7 +814,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/wishlist/mine',
@@ -867,8 +878,8 @@ fetch('http://localhost:9000/wishlist/mine',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -884,10 +895,10 @@ fetch('http://localhost:9000/wishlist/mine',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-objectives-controller">objectives-controller</h1>
+<h1 id="wedemy-server-objectives-controller">objectives-controller</h1>
 
 ## addNewObjectives
 
@@ -912,7 +923,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/objectives/',
@@ -967,7 +979,7 @@ fetch('http://localhost:9000/objectives/',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getCourseObjectives
@@ -1065,7 +1077,54 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-<h1 id="wedemyserver-enrollment-controller">enrollment-controller</h1>
+<h1 id="wedemy-server-logout-controller">logout-controller</h1>
+
+## logout
+
+<a id="opIdlogout"></a>
+
+> Code samples
+
+```http
+POST http://localhost:9000/logout HTTP/1.1
+Host: localhost:9000
+
+```
+
+```javascript
+
+const headers = {
+  'X-AUTH-TOKEN':'API_KEY'
+};
+
+fetch('http://localhost:9000/logout',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+`POST /logout`
+
+<h3 id="logout-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+sessionKey, cookieAuth
+</aside>
+
+<h1 id="wedemy-server-enrollment-controller">enrollment-controller</h1>
 
 ## updateWatchStatus
 
@@ -1089,7 +1148,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/watched',
@@ -1151,7 +1211,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getLessonVideoLink
@@ -1175,7 +1235,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/videolink/builder',
@@ -1245,7 +1306,7 @@ fetch('http://localhost:9000/enroll/videolink/builder',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## checkEnrollStatus
@@ -1264,7 +1325,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/status/c/{courseId}',
@@ -1316,7 +1378,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## resumeMyCourse
@@ -1335,7 +1397,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/resume/c/{courseId}',
@@ -1387,7 +1450,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getCourseProgress
@@ -1406,7 +1469,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/progress/summary',
@@ -1462,7 +1526,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getAllCourseProgress
@@ -1481,7 +1545,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/enroll/mine',
@@ -1543,10 +1608,10 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-checkout-controller">checkout-controller</h1>
+<h1 id="wedemy-server-checkout-controller">checkout-controller</h1>
 
 ## completePurchase
 
@@ -1570,7 +1635,8 @@ const inputBody = '{
 }';
 const headers = {
   'Content-Type':'application/json',
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/checkout/complete',
@@ -1624,7 +1690,7 @@ fetch('http://localhost:9000/checkout/complete',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getClientToken
@@ -1643,7 +1709,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/checkout/token',
@@ -1689,10 +1756,10 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-cart-controller">cart-controller</h1>
+<h1 id="wedemy-server-cart-controller">cart-controller</h1>
 
 ## addSingleItem
 
@@ -1710,7 +1777,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/course/{courseId}',
@@ -1754,7 +1822,7 @@ fetch('http://localhost:9000/cart/course/{courseId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## removeCartByCourseId
@@ -1773,7 +1841,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/course/{courseId}',
@@ -1817,7 +1886,7 @@ fetch('http://localhost:9000/cart/course/{courseId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## checkUserCartItem
@@ -1836,7 +1905,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/status/c/{courseId}',
@@ -1888,7 +1958,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getAllMyCartItems
@@ -1907,7 +1977,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/mine',
@@ -1970,8 +2041,8 @@ fetch('http://localhost:9000/cart/mine',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -1987,7 +2058,7 @@ fetch('http://localhost:9000/cart/mine',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## countMyCartItems
@@ -2006,7 +2077,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/mine/count',
@@ -2052,7 +2124,7 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getMyCartBill
@@ -2071,7 +2143,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/cart/mine/bill',
@@ -2117,10 +2190,10 @@ Status Code **200**
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-auth-controller">auth-controller</h1>
+<h1 id="wedemy-server-auth-controller">auth-controller</h1>
 
 ## addNewUser
 
@@ -2266,7 +2339,7 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-<h1 id="wedemyserver-sales-controller">sales-controller</h1>
+<h1 id="wedemy-server-sales-controller">sales-controller</h1>
 
 ## getAllMyOwnedItems
 
@@ -2284,7 +2357,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/sales/mine',
@@ -2341,8 +2415,8 @@ fetch('http://localhost:9000/sales/mine',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -2358,7 +2432,7 @@ fetch('http://localhost:9000/sales/mine',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
 ## getItemsbyTransactionId
@@ -2377,7 +2451,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/sales/mine/{transactionId}',
@@ -2433,8 +2508,8 @@ fetch('http://localhost:9000/sales/mine/{transactionId}',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -2450,10 +2525,10 @@ fetch('http://localhost:9000/sales/mine/{transactionId}',
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-lesson-controller">lesson-controller</h1>
+<h1 id="wedemy-server-lesson-controller">lesson-controller</h1>
 
 ## getLessonsByCourseId
 
@@ -2540,8 +2615,8 @@ fetch('http://localhost:9000/lessons/course/{id}',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -2559,9 +2634,9 @@ fetch('http://localhost:9000/lessons/course/{id}',
 This operation does not require authentication
 </aside>
 
-## getAllMyLessonsInEnrollment
+## getMyLessonsInEnrollment
 
-<a id="opIdgetAllMyLessonsInEnrollment"></a>
+<a id="opIdgetMyLessonsInEnrollment"></a>
 
 > Code samples
 
@@ -2575,7 +2650,8 @@ Accept: application/json
 ```javascript
 
 const headers = {
-  'Accept':'application/json'
+  'Accept':'application/json',
+  'X-AUTH-TOKEN':'API_KEY'
 };
 
 fetch('http://localhost:9000/lessons/c/{courseId}/e/{enrollId}',
@@ -2594,7 +2670,7 @@ fetch('http://localhost:9000/lessons/c/{courseId}/e/{enrollId}',
 
 `GET /lessons/c/{courseId}/e/{enrollId}`
 
-<h3 id="getallmylessonsinenrollment-parameters">Parameters</h3>
+<h3 id="getmylessonsinenrollment-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -2608,32 +2684,40 @@ fetch('http://localhost:9000/lessons/c/{courseId}/e/{enrollId}',
 ```json
 [
   {
-    "property1": {},
-    "property2": {}
+    "id": "string",
+    "lessonName": "string",
+    "position": 0,
+    "isWatched": true,
+    "videoTime": 0
   }
 ]
 ```
 
-<h3 id="getallmylessonsinenrollment-responses">Responses</h3>
+<h3 id="getmylessonsinenrollment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 
-<h3 id="getallmylessonsinenrollment-responseschema">Response Schema</h3>
+<h3 id="getmylessonsinenrollment-responseschema">Response Schema</h3>
 
 Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» **additionalProperties**|object|false|none|none|
+|*anonymous*|[[LessonDTO](#schemalessondto)]|false|none|none|
+|» id|string|false|none|none|
+|» lessonName|string|false|none|none|
+|» position|integer(int32)|false|none|none|
+|» isWatched|boolean|false|none|none|
+|» videoTime|integer(int32)|false|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-cookieAuth
+sessionKey, cookieAuth
 </aside>
 
-<h1 id="wedemyserver-course-controller">course-controller</h1>
+<h1 id="wedemy-server-course-controller">course-controller</h1>
 
 ## getAllTopCourses
 
@@ -2795,8 +2879,8 @@ fetch('http://localhost:9000/courses/search?title=',
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3034,6 +3118,72 @@ Status Code **200**
 |» thumbUrl|string|true|none|none|
 |» price|number|true|none|none|
 |» isFeatured|boolean|false|none|none|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+<h1 id="wedemy-server-login-endpoint">login-endpoint</h1>
+
+## post__auth_login
+
+> Code samples
+
+```http
+POST http://localhost:9000/auth/login HTTP/1.1
+Host: localhost:9000
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "username": "string",
+  "password": "string"
+}';
+const headers = {
+  'Content-Type':'application/json'
+};
+
+fetch('http://localhost:9000/auth/login',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+`POST /auth/login`
+
+> Body parameter
+
+```json
+{
+  "username": "string",
+  "password": "string"
+}
+```
+
+<h3 id="post__auth_login-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» username|body|string|false|none|
+|» password|body|string|false|none|
+
+<h3 id="post__auth_login-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Forbidden|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -3393,8 +3543,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3434,8 +3584,8 @@ This operation does not require authentication
     "sorted": true,
     "unsorted": true
   },
-  "pageSize": 0,
   "pageNumber": 0,
+  "pageSize": 0,
   "unpaged": true,
   "paged": true
 }
@@ -3448,8 +3598,8 @@ This operation does not require authentication
 |---|---|---|---|---|
 |offset|integer(int64)|false|none|none|
 |sort|[SortObject](#schemasortobject)|false|none|none|
-|pageSize|integer(int32)|false|none|none|
 |pageNumber|integer(int32)|false|none|none|
+|pageSize|integer(int32)|false|none|none|
 |unpaged|boolean|false|none|none|
 |paged|boolean|false|none|none|
 
@@ -3540,8 +3690,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3621,8 +3771,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3757,8 +3907,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3893,8 +4043,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -3916,6 +4066,34 @@ This operation does not require authentication
 |numberOfElements|integer(int32)|false|none|none|
 |pageable|[PageableObject](#schemapageableobject)|false|none|none|
 |empty|boolean|false|none|none|
+
+<h2 id="tocS_LessonDTO">LessonDTO</h2>
+<!-- backwards compatibility -->
+<a id="schemalessondto"></a>
+<a id="schema_LessonDTO"></a>
+<a id="tocSlessondto"></a>
+<a id="tocslessondto"></a>
+
+```json
+{
+  "id": "string",
+  "lessonName": "string",
+  "position": 0,
+  "isWatched": true,
+  "videoTime": 0
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|false|none|none|
+|lessonName|string|false|none|none|
+|position|integer(int32)|false|none|none|
+|isWatched|boolean|false|none|none|
+|videoTime|integer(int32)|false|none|none|
 
 <h2 id="tocS_EnrollmentDTO">EnrollmentDTO</h2>
 <!-- backwards compatibility -->
@@ -3984,8 +4162,8 @@ This operation does not require authentication
       "sorted": true,
       "unsorted": true
     },
-    "pageSize": 0,
     "pageNumber": 0,
+    "pageSize": 0,
     "unpaged": true,
     "paged": true
   },
@@ -4029,5 +4207,4 @@ This operation does not require authentication
 |---|---|---|---|---|
 |id|integer(int32)|false|none|none|
 |category|string|false|none|none|
-
 
